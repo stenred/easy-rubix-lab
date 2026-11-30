@@ -329,7 +329,8 @@ body[data-view=prefs] #prefs{display:block;animation:rise .45s cubic-bezier(.2,.
 #orient [data-r="x'"]{grid-column:2;grid-row:2}
 #orient [data-r="y'"]{grid-column:3;grid-row:2}
 .wordmark{display:inline-block;margin:0 0 14px;padding:6px 16px;border-radius:999px;background:var(--card);color:var(--acid);font:800 14px var(--mono);letter-spacing:.04em}
-body::before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;background:radial-gradient(40% 40% at 20% 30%,color-mix(in srgb,#6dbb85 16%,transparent),transparent 70%),radial-gradient(35% 35% at 80% 20%,color-mix(in srgb,#6aa7e0 14%,transparent),transparent 70%),radial-gradient(45% 45% at 60% 85%,color-mix(in srgb,#eda35a 12%,transparent),transparent 70%);animation:drift 26s ease-in-out infinite alternate}
+html{scrollbar-gutter:stable}
+body::before{content:"";position:fixed;will-change:transform;inset:-20%;z-index:-1;pointer-events:none;background:radial-gradient(40% 40% at 20% 30%,color-mix(in srgb,#6dbb85 16%,transparent),transparent 70%),radial-gradient(35% 35% at 80% 20%,color-mix(in srgb,#6aa7e0 14%,transparent),transparent 70%),radial-gradient(45% 45% at 60% 85%,color-mix(in srgb,#eda35a 12%,transparent),transparent 70%);animation:drift 26s ease-in-out infinite alternate}
 h1 .a{background-image:linear-gradient(90deg,#e8776b,#eda35a,#e9c25a,#6dbb85,#6aa7e0,#e8776b);background-size:200% 100%;animation:rise .7s cubic-bezier(.2,.7,.2,1) .2s both,shimmer 7s linear infinite}
 .stk{animation:float 6s ease-in-out infinite}
 #start{position:relative;overflow:hidden;animation:glow 2.8s ease-in-out infinite}
@@ -350,9 +351,6 @@ h1 .a{background-image:linear-gradient(90deg,#e8776b,#eda35a,#e9c25a,#6dbb85,#6a
 @keyframes blink{50%{filter:brightness(1.3)}}
 @keyframes tick{50%{text-shadow:0 0 26px color-mix(in srgb,var(--acid) 60%,transparent)}}
 @keyframes ready{50%{box-shadow:0 0 0 8px color-mix(in srgb,var(--acid) 22%,transparent)}}
-@property --acid{syntax:"<color>";inherits:true;initial-value:#7fb685}
-@property --shade{syntax:"<color>";inherits:true;initial-value:#4f8a5a}
-body{transition:--acid .6s ease,--shade .6s ease}
 .ripple{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:var(--c);opacity:.35;pointer-events:none;animation:ripple .55s ease-out forwards}
 @keyframes ripple{to{transform:scale(2.2);opacity:0}}
 @keyframes iconpop{0%{transform:scale(.6) rotate(-18deg)}55%{transform:scale(1.25) rotate(8deg)}100%{transform:scale(1) rotate(0)}}
@@ -469,7 +467,7 @@ header{position:fixed;inset:0 auto 0 0;z-index:60;width:var(--side);display:flex
 .brand::after{content:"";display:block;width:40px;height:5px;margin-top:8px;border-radius:3px;background:linear-gradient(90deg,#e8776b 0 16.6%,#eda35a 0 33.3%,#e9c25a 0 50%,#6dbb85 0 66.6%,#6aa7e0 0 83.3%,#f3f2ed 0)}
 nav{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;flex:1;width:100%}
 nav a{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;border-radius:16px;color:var(--dim);text-decoration:none;transition:background .2s,color .2s}
-nav a .ic{width:27px;height:27px;transition:transform .25s cubic-bezier(.3,1.5,.5,1),filter .3s}
+nav a .ic{width:27px;height:27px;color:var(--c);transition:transform .25s cubic-bezier(.3,1.5,.5,1),filter .3s}
 nav a:hover{background:color-mix(in srgb,var(--c) 12%,transparent);color:var(--ink)}
 nav a:hover .ic{transform:rotate(-8deg) scale(1.12)}
 nav a:active .ic{transform:scale(.82)}
@@ -487,7 +485,6 @@ main{margin:0 0 0 var(--side);padding:20px clamp(16px,3vw,40px) 60px}
 .tabpill{position:absolute;left:0;top:0;z-index:0;border-radius:999px;background:var(--acid);box-shadow:0 3px 0 var(--shade);pointer-events:none}
 .tabpill.ready{transition:transform .45s cubic-bezier(.34,1.45,.5,1),width .3s,height .3s}
 #pend .fresh{display:inline-block;animation:tokin .22s cubic-bezier(.3,1.7,.5,1)}
-::view-transition-group(root){animation-duration:.22s}
 @keyframes tokin{from{opacity:0;transform:scale(.5)}to{opacity:1;transform:none}}
 @media (max-width:900px){
 header{inset:auto 0 0 0;width:auto;height:calc(62px + env(safe-area-inset-bottom,0px));flex-direction:row;align-items:stretch;justify-content:center;gap:0;padding:0 6px env(safe-area-inset-bottom,0px);box-shadow:0 -1px 0 var(--line)}
@@ -681,7 +678,7 @@ const ease = p => { const q = p - 1; return 1 + 2.2 * q ** 3 + 1.2 * q ** 2; };
 let speed = 1, active = null, yaw = -.62, pitch = .5, dragging = false, wasSolved = true, moveCount = 0, floatMix = 1, focusKind = 0, launchGlow = () => {};
 const MOVE_LOG_LIMIT = 300, FOCUS_SCALE = 1.1, FOCUS_DIM = .86;
 const CUBIE_SIZE = .97, CUBIE_RADIUS = .13, CUBIE_SEGMENTS = 8, STICKER_SIZE = .7, STICKER_RADIUS = .12, STICKER_LIFT = .487;
-const CAMERA_FOV = 32, CAMERA_DISTANCE = 12.5, COUNT_UP_MS = 600;
+const CAMERA_FOV = 32, CAMERA_DISTANCE = 12.5, COUNT_UP_MS = 600, MAX_PIXEL_RATIO = 1.5;
 const queue = [], cubies = [], rotLog = [], moveLog = [];
 let renderer, scene, camera, cube;
 
@@ -690,7 +687,7 @@ function initGL() {
   try {
     renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
   } catch (err) { $('#nogl').style.display = 'grid'; return false; }
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.setPixelRatio(Math.min(devicePixelRatio, MAX_PIXEL_RATIO));
   scene = new THREE.Scene();
   camera = new THREE.PerspectiveCamera(CAMERA_FOV, 1, .1, 100);
   scene.add(new THREE.HemisphereLight(0xffffff, 0x6b7280, .85));
@@ -733,7 +730,7 @@ function initGL() {
   };
   const box = roundedBox(CUBIE_SIZE, CUBIE_RADIUS, CUBIE_SEGMENTS), plane = roundedTile(STICKER_SIZE, STICKER_RADIUS);
   const body = new THREE.MeshStandardMaterial({ color: 0x1b1d22, roughness: .42, metalness: .05 });
-  const mats = FACES.map(f => new THREE.MeshPhysicalMaterial({ color: f[2], roughness: .3, clearcoat: .6, clearcoatRoughness: .25, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }));
+  const mats = FACES.map(f => new THREE.MeshStandardMaterial({ color: f[2], roughness: .28, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }));
   const up = new THREE.Vector3(0, 0, 1);
   for (let x = -1; x <= 1; x++) for (let y = -1; y <= 1; y++) for (let z = -1; z <= 1; z++) {
     if (!x && !y && !z) continue;
@@ -772,6 +769,7 @@ function initGL() {
       if (p >= 1) finish();
     }
     if (!active && queue.length) begin(queue.shift());
+    if (!document.body.classList.contains('simpage')) { requestAnimationFrame(frame); return; }
     cube.rotation.set(pitch, yaw, 0);
     cubies.forEach(c => {
       const kind = Math.abs(Math.round(c.position.x)) + Math.abs(Math.round(c.position.y)) + Math.abs(Math.round(c.position.z));
@@ -1615,18 +1613,14 @@ const VIEWS = ['home', 'course', 'sim', 'methods', 'library', 'timer', 'prefs'];
 function route() {
   const h = location.hash.slice(1), isMethod = METHODS.some(m => m.id === h);
   const view = VIEWS.includes(h) ? h : isMethod ? 'methods' : 'home';
-  const apply = () => {
-    document.body.dataset.view = view;
-    document.body.classList.toggle('simpage', view === 'sim');
-    if (isMethod) { current = h; drawMethod(); }
-    if (view === 'course') drawCourse();
-    if (view === 'methods') placeTabPill();
-    $$('nav a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + view));
-    scrollTo(0, 0);
-    movePill();
-  };
-  if (document.startViewTransition && !REDUCED && document.body.dataset.view && document.body.dataset.view !== view) document.startViewTransition(apply);
-  else apply();
+  document.body.dataset.view = view;
+  document.body.classList.toggle('simpage', view === 'sim');
+  if (isMethod) { current = h; drawMethod(); }
+  if (view === 'course') drawCourse();
+  if (view === 'methods') placeTabPill();
+  $$('nav a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + view));
+  scrollTo({ top: 0, behavior: 'instant' });
+  movePill();
 }
 function movePill() {
   const link = $('nav a.on'), pill = $('.navpill');
